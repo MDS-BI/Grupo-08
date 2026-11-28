@@ -96,9 +96,9 @@ describe('User Story 3 - home dashboard with quick actions and record stats', ()
     qs('quality-dashboard').click();
 
     qs('action-new-entity').click();
-    qs('nav-entities').click();
     expect(qs('view-entities').hidden).toBe(false);
     expect(qs('view-dashboard').hidden).toBe(true);
+    expect(qs('view-quality-dashboard').hidden).toBe(true);
     expect(qs('entity-id').value).toBe('');
     expect(qs('name').value).toBe('');
     expect(document.activeElement).toBe(qs('name'));
@@ -108,6 +108,7 @@ describe('User Story 3 - home dashboard with quick actions and record stats', ()
     await bootWith(undefined);
     qs('action-new-document').click();
     expect(qs('view-documents').hidden).toBe(false);
+    expect(qs('view-quality-dashboard').hidden).toBe(true);
     expect(qs('document-id').value).toBe('');
     expect(document.activeElement).toBe(qs('document-entity'));
   });
@@ -115,8 +116,8 @@ describe('User Story 3 - home dashboard with quick actions and record stats', ()
   it('opens the search screen with a focused search field via the find action', async () => {
     await bootWith(undefined);
     qs('action-find').click();
-    qs('nav-search').click();
     expect(qs('view-search').hidden).toBe(false);
+    expect(qs('view-quality-dashboard').hidden).toBe(true);
     expect(document.activeElement).toBe(qs('search-input'));
   });
 });

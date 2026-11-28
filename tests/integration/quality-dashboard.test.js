@@ -163,6 +163,15 @@ describe('User Story 5 - quality dashboard', () => {
     expect(qs('kpi-pending-documents').closest('.stat-card').hidden).toBe(false);
   });
 
+  it('navigates from the role-based quick actions', () => {
+    const button = qs('quality-quick-actions').querySelector('[data-quality-target="quality-inspections"]');
+    expect(button).not.toBeNull();
+
+    button.click();
+    expect(qs('view-inspections').hidden).toBe(false);
+    expect(qs('view-quality-dashboard').hidden).toBe(true);
+  });
+
   it('computes KPIs, CAPA effectiveness, pending inspections and Pareto', () => {
     setupPlan();
 

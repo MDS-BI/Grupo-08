@@ -259,8 +259,8 @@ function showModule(name, opts = {}){
     return;
   }
   activeQualityView = null;
-  MODULES.forEach(m => { qs(VIEWS[m]).hidden = m !== name; });
   hideQualityViews();
+  MODULES.forEach(m => { qs(VIEWS[m]).hidden = m !== name; });
   setActiveQuality(null);
   setActiveModule(name);
   if(name === 'entities'){
@@ -510,8 +510,10 @@ function wireEvents(){
     const view = event && event.detail ? event.detail.view : null;
     if(view) showQuality(view);
   });
-  document.querySelectorAll('[data-quality-target]').forEach(button => {
-    button.addEventListener('click', () => showQuality(button.dataset.qualityTarget));
+  document.addEventListener('click', event => {
+    if(!event.target || typeof event.target.closest !== 'function') return;
+    const button = event.target.closest('[data-quality-target]');
+    if(button) showQuality(button.dataset.qualityTarget);
   });
   const reviewButton = qs('quality-review-open');
   if(reviewButton) reviewButton.addEventListener('click', () => showQuality('quality-approvals'));
