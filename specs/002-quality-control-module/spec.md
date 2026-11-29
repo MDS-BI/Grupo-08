@@ -760,7 +760,15 @@ Esta sección es la fuente canónica para FR-068–FR-083, US15 y SC-028–SC-04
 | DOCUMENTACIÓN | Aprobaciones pendientes | `quality-approvals` | Bandejas de US1, US4, US12, US13 y US14 | Una sola entrada con secciones internas por tipo |
 | ANÁLISIS | Reportes | `quality-reports` | US7, resumen de US5 y gráficos de US5/US6 | Reutiliza exportaciones y gráficos existentes |
 | ADMINISTRACIÓN | Entidades | `quality-entities` | Consulta de maestros referenciados | Solo lectura; no crea ni edita entidades |
-| ADMINISTRACIÓN | Configuración | `quality-settings` | Reglas de alerta de US9 y selector de rol de US11 | No duplica dashboard ni sesión |
+| ADMINISTRACIÓN | Configuración | `quality-settings` | Reglas de alerta de US9, selector de rol de US11, parámetros y catálogos de calidad | No duplica dashboard ni sesión |
+
+#### Configuración del módulo (parámetros y catálogos)
+
+La vista `quality-settings` (US9, US11) gestiona, además de las reglas de alerta y el rol activo, los parámetros y catálogos de calidad, editables por el Jefe de Calidad y restablecibles a sus valores por defecto mediante confirmación:
+
+- **Parámetros**: `approval_target` (0–100, meta de tasa de aprobación), `auto_create_nc_on_failure` (generar la no conformidad automáticamente al reprobar), `default_nc_severity` (severidad inicial de la NC automática), `default_nc_status` (estado inicial de la NC automática) y `default_inspection_stage` (etapa por defecto al crear planes).
+- **Catálogos**: `inspection_categories` (etapas `incoming`, `in_process`, `final`), `severity_levels` (`minor`, `major`, `critical`), `inspection_statuses` (`draft`, `completed`), `nc_statuses` (`open`, `under_review`, `closed`) y `action_types` (`corrective`, `preventive`). Los elementos del sistema no se eliminan; los personalizados se pueden crear, editar y eliminar si no tienen uso.
+- **Restablecer valores**: vuelve parámetros y catálogos a los valores por defecto, sin borrar inspecciones, no conformidades, CAPA, documentos, evidencia ni auditoría.
 
 #### Matriz del dashboard
 
@@ -848,7 +856,7 @@ Todas las bandejas se agrupan bajo `quality-approvals` con secciones internas; e
 - **FR-019**: El sistema MUST identificar como vencidas las acciones CAPA cuya fecha límite haya pasado y cuyo cierre no esté `approved`, sin cambiar automáticamente su estado.
 - **FR-020**: El sistema MUST mostrar un dashboard con tasa de aprobación por etapa calculada según FR-039, no conformidades abiertas por severidad, CAPA vencidas, eficacia CAPA (porcentaje de cierres aprobados con `effectiveness_result = effective` sobre el total de cierres aprobados; 0 cuando no haya cierres aprobados), e inspecciones pendientes (`draft` y `pending_review`, sin incluir en este conteo el caso heredado `completed` condicional sin decisión, que se gestiona en la bandeja). Las inspecciones `pending_review` MUST mostrarse como trabajo pendiente, pero MUST NOT participar en la tasa de aprobación ni en ningún KPI de resultados hasta quedar `completed`.
 - **FR-021**: El sistema MUST mostrar un análisis de Pareto de productos y etapas con mayor concentración de no conformidades.
-- **FR-022**: El sistema MUST permitir filtrar el historial de inspecciones por lote (documento origen) y rango de fechas.
+- **FR-022**: El sistema MUST permitir filtrar el historial de inspecciones por lote (documento origen) y rango de fechas; MAY adicionalmente filtrar por módulo origen (`reference_module`) como conveniencia, sin cambiar el conjunto de resultados esperado por lote y fechas.
 - **FR-023**: El sistema MUST ofrecer una acción visible para limpiar los filtros del historial.
 - **FR-024**: El sistema MUST mostrar estados vacíos claros cuando no existan registros o resultados para los filtros aplicados en dashboard, lotes pendientes, cuarentena, historial, revisión de inspecciones, revisión de planes y listas, revisión de documentos, cierre de CAPA, exportación, evidencia y alertas.
 - **FR-025**: El sistema MUST conservar la trazabilidad desde la inspección y sus resultados hasta el cierre de la no conformidad y hasta la decisión de cierre de sus acciones CAPA (`approved` o `rejected`), incluyendo la revisión de eficacia, sin exigir que el cierre de la CAPA esté aprobado para cerrar la no conformidad.
