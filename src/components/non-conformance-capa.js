@@ -161,7 +161,7 @@ function setCapaWorkflowError(message){
 function closureBadge(status){
   const key = CAPA_CLOSURE_STATUSES.includes(status) ? status : 'pending';
   const badgeEl = renderStatusBadge(key);
-  badgeEl.classList.add(CLOSURE_META[key].className);
+  badgeEl.classList.add(...CLOSURE_META[key].className.split(/\s+/).filter(Boolean));
   badgeEl.setAttribute('aria-label', `Cierre: ${statusLabel(key)}`);
   return badgeEl;
 }
@@ -466,7 +466,7 @@ function renderNcList(){
     actions.className = 'table-actions';
     actions.appendChild(actionButton('Ver detalle', 'secondary', { ncDetail: nc.id }));
     const edit = actionButton('Editar', 'secondary', { ncEdit: nc.id });
-    edit.dataset.permission = 'edit_nc';
+    edit.dataset.permission = 'edit_non_conformance';
     actions.appendChild(edit);
     const remove = actionButton('Eliminar', 'danger', { ncDelete: nc.id });
     remove.dataset.permission = 'delete_records';
@@ -593,7 +593,7 @@ function showNcDetail(id){
   const actions = document.createElement('div');
   actions.className = 'nc-detail-actions';
   const edit = actionButton('Editar', 'secondary', { ncEdit: nc.id });
-  edit.dataset.permission = 'edit_nc';
+  edit.dataset.permission = 'edit_non_conformance';
   const manageCapa = actionButton('Gestionar CAPA', 'secondary', { ncCapa: nc.non_conformance_id });
   manageCapa.dataset.permission = 'propose_capa';
   actions.append(edit, manageCapa, actionButton('Volver al listado', 'secondary', { ncBack: true }));
@@ -647,7 +647,7 @@ function showNcDetail(id){
 
   layout.append(main, side);
   body.appendChild(layout);
-  permissionNotice(main, 'edit_nc', { status: nc.status });
+  permissionNotice(main, 'edit_non_conformance', { status: nc.status });
   applyNcPermissions(body);
   renderEvidenceList(
     evidenceHost,
