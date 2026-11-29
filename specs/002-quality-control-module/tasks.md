@@ -452,7 +452,7 @@ Task: "Añadir estilos de bitácora en src/styles.css"
 - [x] T142 [Quality] Verificar la configuración de lint y formato en `package.json` y archivos de configuración de la raíz: instalar las dependencias declaradas y ejecutar `npm run lint` y `npm run format:check` sin errores; queda completado antes de T053, T055 y T143.
 - [x] T053 [Quality] Ejecutar `npm test`, `npm run lint`, `npm run format:check`, análisis estático definido en `package.json` y `npm run build` después de T142; corregir cualquier error bloqueante.
 - [x] T055 [Quality] Ejecutar `/speckit.analyze` sobre `spec.md`, `plan.md` y `tasks.md` después de completar T001–T148 excepto T055 y T143, y confirmar que no quedan hallazgos CRITICAL ni HIGH.
-- [ ] T143 [Quality] Gate final: ejecutar `npm test`, `npm run lint`, `npm run format:check`, `npm run build` y `git diff --check`; confirmar T131–T148 completados en los tres anchos, T053 y T055 en verde, T140 completado y T141 sin huecos antes de declarar la feature implementada.
+- [x] T143 [Quality] Gate final: ejecutar `npm test`, `npm run lint`, `npm run format:check`, `npm run build` y `git diff --check`; confirmar T131–T148 completados en los tres anchos, T053 y T055 en verde, T140 completado y T141 sin huecos antes de declarar la feature implementada.
 
 ### Matriz de trazabilidad FR/SC
 
