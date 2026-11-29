@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import * as q from '../../src/storage.js';
+import { can } from '../../src/permissions.js';
 
 const store = new Map();
 globalThis.localStorage = {
@@ -43,6 +44,15 @@ describe('quality role permissions', () => {
       size_bytes: 10,
       data_url: 'data:image/png;base64,AA=='
     })).toThrow('No tienes permiso para realizar esta acción.');
+  });
+
+  it('allows every role to view inspections but only the inspector to manage them', () => {
+    expect(can('jefe_calidad', 'view_inspections')).toBe(true);
+    expect(can('inspector', 'view_inspections')).toBe(true);
+    expect(can('gerente', 'view_inspections')).toBe(true);
+    expect(can('jefe_calidad', 'manage_inspections')).toBe(false);
+    expect(can('gerente', 'manage_inspections')).toBe(false);
+    expect(can('inspector', 'manage_inspections')).toBe(true);
   });
 
   it('revalidates permissions after the role changes', () => {

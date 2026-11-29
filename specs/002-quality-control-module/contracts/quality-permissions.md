@@ -67,6 +67,8 @@ applyPermissionState(root, role, context): void
 | `reject_document` | Sí | No | No | `pending_review`; justificación obligatoria. |
 | `delete_document` | Sí | Sí | No | Inspector solo `draft` sin historial. |
 | `version_document` | Sí | No | No | `approved` con historial. |
+| `view_inspections` | Sí | Sí | Sí | Entrada de solo lectura a la vista Inspecciones; abre el formulario en modo consulta. |
+| `manage_inspections` | No | Sí | No | Habilita ejecutar, guardar, enviar y adjuntar/eliminar evidencia dentro de Inspecciones. |
 | `execute_inspection` | Sí | Sí | No | Plan y lista `approved`. |
 | `submit_inspection` | Sí | Sí | No | `draft` completo. |
 | `review_inspection` | Sí | No | No | `pending_review` o `completed` con `proposed_result = conditional` y `review_decision = null`. |
@@ -119,6 +121,7 @@ Las acciones no listadas no están permitidas para ningún rol. La generación a
 - `view_own_inspection_result` permite al Inspector consultar el resultado de sus propias inspecciones completadas, sin exponer el detalle de terceros.
 - `view_audit` es de Jefe y Gerente; el Inspector no ve la bitácora, aun en modo lectura.
 - `gerente` ve KPI agregados y alertas, pero no controles de creación, edición, eliminación ni aprobación.
+- En la vista Inspecciones, Jefe y Gerente entran con `view_inspections` en modo solo lectura; `manage_inspections` habilita ejecución, envío y evidencia únicamente al Inspector.
 
 ### 4.5 Evidencia y exportación
 

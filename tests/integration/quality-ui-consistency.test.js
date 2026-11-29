@@ -139,7 +139,7 @@ describe('US15 quality UI consistency', () => {
     clickNav('pending-lots');
     const firstButton = () => qs('pending-lots-body').querySelector('button[data-inspect-module]');
     expect(firstButton()).not.toBeNull();
-    expect(firstButton().dataset.permission).toBe('execute_inspection');
+    expect(firstButton().dataset.permission).toBe('manage_inspections');
 
     setRole('gerente');
     expect(firstButton().disabled).toBe(true);
@@ -148,6 +148,30 @@ describe('US15 quality UI consistency', () => {
     expect(firstButton().disabled).toBe(false);
     firstButton().click();
     expect(activeView().dataset.qualityView).toBe('quality-inspections');
+  });
+
+  it('keeps inspections read-only for jefe and gerente and editable for inspector', () => {
+    clickNav('quality-inspections');
+    const saveDraft = qs('inspection-save-draft');
+    const complete = qs('inspection-complete');
+    const plan = qs('inspection-plan');
+    const noticeHost = qs('inspections-permission-notice');
+
+    expect(noticeHost.hidden).toBe(false);
+    expect(noticeHost.textContent).toContain('Modo solo lectura');
+    expect(saveDraft.disabled).toBe(true);
+    expect(complete.disabled).toBe(true);
+    expect(plan.disabled).toBe(true);
+
+    setRole('gerente');
+    expect(noticeHost.hidden).toBe(false);
+    expect(saveDraft.disabled).toBe(true);
+
+    setRole('inspector');
+    expect(noticeHost.hidden).toBe(true);
+    expect(saveDraft.disabled).toBe(false);
+    expect(complete.disabled).toBe(false);
+    expect(plan.disabled).toBe(false);
   });
 
   it('offers only approved plans and renders measurements after auto-selection', async () => {

@@ -69,7 +69,7 @@ export function renderPendingLots(){
       button.disabled = true;
       button.dataset.stateDisabled = 'true';
     }else{
-      button.dataset.permission = 'execute_inspection';
+      button.dataset.permission = 'manage_inspections';
     }
     action.appendChild(button);
     tr.appendChild(action);

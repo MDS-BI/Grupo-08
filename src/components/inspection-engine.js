@@ -28,7 +28,7 @@ import {
   qs
 } from './quality-utils.js';
 import { addEvidenceFromFile, downloadEvidence, renderEvidenceList } from './evidence.js';
-import { can, assertCan, applyPermissionState } from '../permissions.js';
+import { can, assertCan, applyPermissionState, showPermissionMessage } from '../permissions.js';
 import { renderStatusBadge } from './status-badge.js';
 import { clearPermissionNotice, renderPermissionNotice } from './permission-notice.js';
 
@@ -249,6 +249,7 @@ export function renderMeasurements(planId, existingResults = []){
     input.step = 'any';
     input.id = `measure-${criterion.criteria_id}`;
     input.dataset.criteriaId = criterion.criteria_id;
+    input.dataset.permission = 'manage_inspections';
     input.setAttribute('aria-label', `Medición para ${criterion.criteria_name}`);
     const existing = byCriteria.get(criterion.criteria_id);
     if(existing && existing.measured_value !== undefined && existing.measured_value !== null){
@@ -269,6 +270,7 @@ export function renderMeasurements(planId, existingResults = []){
   });
 
   renderChecklist(plan, existingResults);
+  applyPermissionState(container, activeRole());
 }
 
 function setChecklistState(item, passFail){
@@ -404,6 +406,7 @@ function numericResults(evaluation){
 }
 
 function persistInspection(evaluation, mode){
+  assertCan(activeRole(), 'manage_inspections');
   const header = collectInspectionHeader();
   const check = validateInspection(header);
   showInspectionErrors(check.errors);
@@ -473,6 +476,7 @@ export function handleCompleteInspection(){
   const check = validateInspection(header);
   const plan = check.plan;
   const checklist = check.checklist;
+  assertCan(activeRole(), 'manage_inspections');
   assertCan(activeRole(), 'submit_inspection', {
     status: 'draft',
     planStatus: plan && plan.status,
@@ -554,7 +558,7 @@ export function renderDrafts(){
     btn.className = 'secondary';
     btn.textContent = 'Continuar';
     btn.dataset.draftId = inspection.inspection_id;
-    btn.dataset.permission = 'execute_inspection';
+    btn.dataset.permission = 'manage_inspections';
     item.appendChild(btn);
     container.appendChild(item);
   });
@@ -584,7 +588,8 @@ export function renderInspectionEvidence(){
     {
       emptyMessage: select.value
         ? 'Sin evidencia adjunta para esta inspección.'
-        : 'Selecciona una inspección para ver o adjuntar evidencia.'
+        : 'Selecciona una inspección para ver o adjuntar evidencia.',
+      allowDelete: can(activeRole(), 'manage_inspections')
     }
   );
 }
@@ -598,6 +603,7 @@ async function handleInspectionEvidenceSubmit(event){
   const fileInput = qs('inspection-evidence-file');
   const file = fileInput.files && fileInput.files[0];
   try{
+    assertCan(activeRole(), 'manage_inspections');
     await addEvidenceFromFile({
       entityType: 'inspection',
       entityId,
@@ -628,6 +634,10 @@ function handleInspectionEvidenceClick(event){
     return;
   }
   if(button.dataset.evidenceDelete){
+    if(!can(activeRole(), 'manage_inspections')){
+      showPermissionMessage('manage_inspections');
+      return;
+    }
     if(!confirm('¿Eliminar esta evidencia?')) return;
     try{
       deleteEvidence(button.dataset.evidenceDelete);
@@ -642,9 +652,22 @@ function handleInspectionEvidenceClick(event){
 function syncInspectionPermissions(){
   const form = qs('inspection-form');
   if(!form) return;
+  const role = activeRole();
+  const canManage = can(role, 'manage_inspections');
   clearPermissionNotice(form);
-  if(!can(activeRole(), 'submit_inspection')) form.prepend(renderPermissionNotice('submit_inspection'));
-  applyPermissionState(form, activeRole());
+  if(!canManage) form.prepend(renderPermissionNotice('manage_inspections'));
+  const host = qs('inspections-permission-notice');
+  if(host){
+    host.replaceChildren();
+    host.hidden = canManage;
+    if(!canManage){
+      const notice = renderPermissionNotice('manage_inspections');
+      const text = notice.querySelector('span');
+      if(text) text.textContent = 'Modo solo lectura. Solo el Inspector de Calidad puede ejecutar y registrar inspecciones.';
+      host.appendChild(notice);
+    }
+  }
+  applyPermissionState(qs('view-inspections') || form, role);
 }
 
 export function renderInspectionView(options = {}){
@@ -702,7 +725,7 @@ export function startInspection(referenceModule, referenceId){
   if(planSelect.value && !qs('inspection-id').value) renderMeasurements(planSelect.value);
   if(!qs('inspection-id').value) qs('inspection-date').value = todayIso();
   previewEvaluation();
-  planSelect.focus();
+  if(can(activeRole(), 'manage_inspections')) planSelect.focus();
 }
 
 export function initInspectionEngine(){
@@ -743,16 +766,20 @@ export function initInspectionEngine(){
   });
   qs('inspection-measurements').addEventListener('input', () => previewEvaluation());
   const saveDraft = qs('inspection-save-draft');
-  saveDraft.dataset.permission = 'execute_inspection';
+  saveDraft.dataset.permission = 'manage_inspections';
   saveDraft.addEventListener('click', () => handleSaveDraft());
   const complete = qs('inspection-complete');
   complete.textContent = 'Enviar a revisión';
-  complete.dataset.permission = 'submit_inspection';
+  complete.dataset.permission = 'manage_inspections';
   complete.addEventListener('click', () => handleCompleteInspection());
   qs('inspection-reset').addEventListener('click', () => resetInspectionForm());
   qs('inspection-drafts').addEventListener('click', event => {
     const btn = event.target.closest('button[data-draft-id]');
     if(!btn) return;
+    if(!can(activeRole(), 'manage_inspections')){
+      showPermissionMessage('manage_inspections');
+      return;
+    }
     const inspection = loadCollection('quality_inspections').find(i => i.inspection_id === btn.dataset.draftId);
     if(inspection) loadDraft(inspection);
   });

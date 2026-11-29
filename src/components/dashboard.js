@@ -769,14 +769,14 @@ function renderQuickActions(){
   const role = dashboardRole();
   const definitions = {
     jefe_calidad: [
-      ['Ejecutar inspección', 'quality-inspections', 'execute_inspection'],
+      ['Consultar inspecciones', 'quality-inspections', 'view_inspections'],
       ['Aprobaciones pendientes', 'quality-approvals', 'view_approval_queues'],
       ['Cierres CAPA', 'quality-capa', 'review_capa_closure'],
       ['Reportes e indicadores', 'quality-reports', 'view_reports']
     ],
     inspector: [
-      ['Lotes pendientes', 'pending-lots', 'execute_inspection'],
-      ['Ejecutar inspección', 'quality-inspections', 'execute_inspection'],
+      ['Lotes pendientes', 'pending-lots', 'manage_inspections'],
+      ['Ejecutar inspección', 'quality-inspections', 'manage_inspections'],
       ['Listas de verificación', 'quality-checklists', 'view_reports'],
       ['Registro de NC/CAPA', 'quality-non-conformances', 'create_non_conformance']
     ],

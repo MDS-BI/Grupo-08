@@ -106,7 +106,7 @@ La barra lateral organiza el módulo en 5 categorías y 12 entradas (ver [Menú 
 | **Productos y materiales** | Catálogo de productos que se usa en los planes y las inspecciones. |
 | **Planes de calidad** | Crear, editar, duplicar y eliminar planes por producto y etapa, con sus criterios: valor esperado, tolerancia, unidad, comparación (`range`, `min`, `max`, `boolean`) y si el criterio es crítico. Un plan se envía a aprobación y solo un plan aprobado se puede usar. |
 | **Listas de verificación** | Listas de verificación aprobables y versionadas, que se pueden asociar a una inspección. |
-| **Inspecciones** | Formulario con módulo y documento origen (el lote), plan, inspector y mediciones. Cada criterio muestra "Cumple" o "No cumple" al instante, el dictamen se calcula solo y se pueden guardar borradores y adjuntar evidencias (PNG, JPG o PDF de hasta 5 MB). |
+| **Inspecciones** | Formulario con módulo y documento origen (el lote), plan, inspector y mediciones. Cada criterio muestra "Cumple" o "No cumple" al instante, el dictamen se calcula solo y el Inspector puede guardar borradores y adjuntar evidencias (PNG, JPG o PDF de hasta 5 MB). El Jefe de Calidad y el Gerente pueden entrar, pero solo en modo lectura. |
 | **No conformidades** | Indicadores y listado de no conformidades con filtros, registro manual, detalle con evidencias, revisión de inspecciones condicionales y cambio de dictamen con justificación. |
 | **Acciones CAPA** | Acciones correctivas y preventivas con responsable, causa raíz, fecha de inicio y fecha límite; seguimiento de avance, historial de cambios y evidencias. |
 | **Aprobaciones pendientes** | Bandeja única del Jefe de Calidad para aprobar o rechazar planes, listas, documentos, inspecciones y cierres de CAPA. |
