@@ -271,6 +271,23 @@ recordDeleteAudit(...)
 - Una acción denegada por permisos no produce entrada.
 - Las entradas no se actualizan ni eliminan desde la UI; solo una limpieza total explícita las borra.
 
+## 7. Migración de datos legados
+
+```js
+migrateQualityData(): { changed, plans, checklists, documents, inspections, capas, evidence }
+qualityMigrationApplied(): boolean
+markQualityMigrationApplied(): void
+```
+
+- `migrateQualityData()` es idempotente y se ejecuta antes de renderizar cualquier bandeja o vista dependiente. Normaliza:
+  - **Planes:** sin `status` → `approved`; `active` → `approved`; asegura `version_group_id`, `version = 1`, `version_of = null`, `is_locked = false`.
+  - **Listas:** `active` → `approved`; `under_review` → `pending_review`; `archived` se marca `legacy_archived = true`, `selectable = false`; asegura versionado y `criteria`/`evaluations` arrays.
+  - **Documentos:** `under_review` → `pending_review`; `archived` → `legacy_archived`; sin estado → `draft`; asegura `document_id`, `version_group_id`, `version = 1`, `version_of`, `responsible_employee_id`, `uploaded_at`, `updated_at`.
+  - **Inspecciones:** `status` legado → `inspection_status`; sin estado → `draft`; `review_decision` por defecto `null`; `proposed_result` se deriva de `overall_result` si falta; `overall_result` por defecto `null`; el caso heredado `completed` condicional sin decisión se marca `legacy_completed = true` y `migration_flagged_for_review = true`.
+  - **CAPA:** `closure_status` se deriva (`pending` si `status = completed`, si no `null`); `status = completed` con `closure_status = null` → `pending`; asegura `effectiveness_result`, `effectiveness_observations`, `completed_at`.
+  - **Evidencia:** asegura `evidence_id`, `uploaded_by`, `uploaded_at`.
+- `qualityMigrationApplied()` consulta `erp_quality:migration_version === '2'`.
+- `markQualityMigrationApplied()` persiste esa marca.
 ## 5. Funciones derivadas
 
 ```js
