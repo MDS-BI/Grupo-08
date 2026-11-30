@@ -20,11 +20,14 @@ Este documento es la fuente canónica de la matriz de permisos del módulo, seg�
 
 ```js
 export const ROLES = ['jefe_calidad', 'inspector', 'gerente'];
+export const PERMISSION_DENIED = 'PERMISSION_DENIED';
 
 can(role, action, context = {}): boolean
 assertCan(role, action, context = {}): void
 permissionsFor(role): string[]
 visibleActions(role, actions, context): string[]
+permissionLabel(action): string
+showPermissionMessage(action): string
 applyPermissionState(root, role, context): void
 ```
 
