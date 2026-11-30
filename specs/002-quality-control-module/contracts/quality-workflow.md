@@ -14,6 +14,17 @@ Definir las máquinas de estado, guardas, bandejas, efectos y entradas de audito
 - `conditional` es un resultado, nunca un valor de `inspection_status`.
 - La migración de estados legados se ejecuta antes de renderizar bandejas o vistas dependientes.
 
+## 1.1 Función `transition(entity, action, from, context = {})`
+
+Función pura que devuelve el estado destino de una transición o `null` si no está permitida. No muta ni persiste; las guardas de permisos y validación las ejecuta la capa de storage antes de llamarla.
+
+- `entity`: `plan`, `checklist`, `document`, `inspection`, `capaClosure`.
+- `action`: acción canónica (`submit`, `approve`, `reject`, `edit`, `version`, `submitForReview`, `review`, `override`, `request`, `approveClosure`, `rejectClosure`).
+- `from`: estado actual.
+- `context`: guardas opcionales (`hasEffectiveness`, `hasCriticalFailures`, `hasMissingMeasurements`, `hasCriteria`).
+
+Las transiciones válidas son las de las secciones 2–7. Cualquier combinación no listada devuelve `null`. Las funciones auxiliares `statusesFor`, `canTransition`, `isApproved`, `isPendingApproval`, `isPendingReview`, `isPendingCapaClosure`, `isLegacyConditionalInspection`, `isFinalLegacyInspection`, `isReviewableInspection`, `decisionResult`, `requiresJustification` derivan de esta tabla y de las reglas de `spec.md`.
+
 ## 2. Planes de inspección
 
 ### 2.1 Estados

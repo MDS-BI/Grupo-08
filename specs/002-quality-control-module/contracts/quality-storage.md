@@ -277,6 +277,7 @@ recordDeleteAudit(...)
 approvalRate(inspections, stage?)
 pendingInspections(inspections)
 reviewQueue(inspections)
+capaEffectiveness(actions)
 derivedDashboard(data)
 quarantine(lots, nonConformances, correctiveActions)
 deriveQuarantineLots(lots, nonConformances, correctiveActions)
@@ -294,7 +295,11 @@ Cuenta solo `inspection_status = draft` o `pending_review`. Excluye el caso here
 
 Devuelve `pending_review` y `completed` con `proposed_result = conditional` y `review_decision = null`. Cualquier `review_decision` retira el registro, aunque `overall_result` siga siendo `conditional`. No crea entidades y debe calcularse después de la migración.
 
-### 5.4 `derivedDashboard(data)`
+### 5.4 `capaEffectiveness(actions)`
+
+Devuelve `cierres aprobados con effectiveness_result = effective / cierres aprobados`, con 0 si no hay cierres aprobados. Solo considera acciones con `closure_status = approved`.
+
+### 5.5 `derivedDashboard(data)`
 
 Devuelve, desde colecciones existentes:
 
