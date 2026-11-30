@@ -11,6 +11,7 @@ La fuente canónica de terminología es `spec.md`. `conditional` es un resultado
 ```js
 evaluateCriterion(criterion, measuredValue)
 evaluateInspection(plan, measurements)
+reviewInspection(inspection, decision, justification, reviewer, options)
 deriveProposedResult(results)
 deriveFinalResult(proposedResult, reviewDecision, context)
 deriveOverrideResult(inspection, targetResult, context)
@@ -182,7 +183,7 @@ Calcula `count(completed && passed) / count(completed && overall_result IN (pass
 ## 8. Integración con operaciones de storage
 
 - `submitInspectionForReview` valida permiso, llama a `evaluateInspection`, guarda resultados y `proposed_result` y registra `status_change`.
-- `reviewInspection` valida permiso y elegibilidad, llama a `deriveFinalResult`, persiste decisión y estado, ejecuta el descriptor de NC si corresponde y registra una sola entrada de decisión.
+- `reviewInspection` (exportada por el motor y consumida por storage como `reviewInspectionRecord`) valida elegibilidad, aplica guardas, deriva el resultado final y devuelve el descriptor de NC y de auditoría; la persistencia y el permiso los ejecuta storage.
 - `overrideInspection` valida permiso, llama a `deriveOverrideResult` y registra una sola `status_change`.
 - La UI muestra por separado el dictamen propuesto y el final. El estado `approved_conditional` se etiqueta visualmente como "Aprobado" y su resultado como "Condicional".
 
