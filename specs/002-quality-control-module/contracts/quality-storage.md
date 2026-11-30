@@ -288,7 +288,26 @@ markQualityMigrationApplied(): void
   - **Evidencia:** asegura `evidence_id`, `uploaded_by`, `uploaded_at`.
 - `qualityMigrationApplied()` consulta `erp_quality:migration_version === '2'`.
 - `markQualityMigrationApplied()` persiste esa marca.
-## 5. Funciones derivadas
+
+## 8. Funciones principales de almacenamiento (checklist)
+
+Funciones exportadas por `src/storage.js` agrupadas por entidad. Los nombres y parámetros deben respetarse en una reimplementación para que las pruebas y la UI funcionen.
+
+- **Roles/auditoría:** `getActiveRole`, `setActiveRole`, `appendAuditEntry`, `findAuditEntries`, `clearAuditEntries`.
+- **Colecciones base:** `loadCollection`, `saveCollection`, `addRecord`, `updateRecord`, `deleteRecord`, `deleteRelated`.
+- **Externos:** `loadExternal`, `saveExternal`, `findReferenceRecord`, `validateReference`, `externalDocuments`, `ensureSeedData`.
+- **Planes:** `validateInspectionPlan`, `planCriteria`, `planHasCriteria`, `planHasInspections`, `isPlanEnabled`, `addPlan`, `updatePlan`, `submitPlanForApproval`, `approvePlan`, `rejectPlan`, `duplicatePlanVersion`, `deletePlan`, `duplicatePlan`.
+- **Criterios:** `validateCriterion`, `addCriterion`, `updateCriterion`, `deleteCriterion`, `criterionHasResults`.
+- **Inspecciones:** `validateInspection`, `addInspection`, `updateInspection`, `deleteInspection`, `setInspectionResults`, `completeInspection`, `saveDraftInspection`, `submitInspectionForReview`, `reviewInspection`, `canOverrideInspection`, `overrideInspection`, `createNonConformanceFromInspection`.
+- **No conformidades:** `validateNonConformance`, `addNonConformance`, `updateNonConformance`, `deleteNonConformance`.
+- **CAPA:** `validateCorrectiveAction`, `addCorrectiveAction`, `updateCorrectiveAction`, `deleteCorrectiveAction`, `isCapaOverdue`, `requestCapaClosure`, `registerCapaEffectiveness`, `reviewCapaClosure`.
+- **Listas:** `loadChecklists`, `validateChecklist`, `addChecklist`, `updateChecklist`, `submitChecklistForApproval`, `approveChecklist`, `rejectChecklist`, `duplicateChecklistVersion`, `deleteChecklist`, `addChecklistEvaluation`.
+- **Documentos:** `loadQualityDocuments`, `validateQualityDocument`, `addQualityDocument`, `updateQualityDocument`, `submitDocumentForReview`, `approveDocument`, `rejectDocument`, `duplicateDocumentVersion`, `deleteQualityDocument`.
+- **Evidencia:** `evidenceFor`, `evidenceTotalBytes`, `validateEvidence`, `addEvidence`, `deleteEvidence`, `deleteEvidenceFor`.
+- **Alertas:** `validateAlertRule`, `addAlertRule`, `updateAlertRule`, `deleteAlertRule`.
+- **Configuración:** `loadQualitySettings`, `saveQualitySettings`, `resetQualitySettings`, `normalizeQualitySettings`, `qualityCatalog`, `qualityCatalogKeys`, `qualityCatalogLabels`, `qualityParameter`, `updateQualityParameters`, `qualitySettingUsage`, `addSettingItem`, `updateSettingItem`, `deleteSettingItem`, `slugifySettingKey`.
+- **Derivadas:** `approvalRate`, `capaEffectiveness`, `pendingInspections`, `reviewQueue`, `deriveAlerts`, `derivePendingLots`, `deriveQuarantineLots`.
+- **Derivados de calidad:** `isCapaOverdue` ya listado; `clearQualityData`.## 5. Funciones derivadas
 
 ```js
 approvalRate(inspections, stage?)
