@@ -9,7 +9,8 @@ La fuente canónica de terminología es `spec.md`. `conditional` es un resultado
 ## 1. Entradas y funciones
 
 ```js
-evaluateInspection({ plan, checklist, measurements, options })
+evaluateCriterion(criterion, measuredValue)
+evaluateInspection(plan, measurements)
 deriveProposedResult(results)
 deriveFinalResult(proposedResult, reviewDecision, context)
 deriveOverrideResult(inspection, targetResult, context)
@@ -53,7 +54,6 @@ Una inspección está completa solo si hay una medición numérica válida para 
   status: 'incomplete',
   missing_criteria_ids: [],
   invalid_criteria_ids: [],
-  proposed_result: null,
   overall_result: null,
   results: []
 }
@@ -70,13 +70,14 @@ Solo cuando la inspección está completa:
 ```js
 {
   status: 'complete',
-  proposed_result: 'passed' | 'conditional' | 'failed',
-  overall_result: null,
+  overall_result: 'passed' | 'conditional' | 'failed',
   results: [],
   failed_criteria_ids: [],
   critical_failed_criteria_ids: []
 }
 ```
+
+Nota: el motor devuelve el dictamen propuesto en el campo `overall_result` por convención de la capa pura. La capa de almacenamiento (`submitInspectionForReview`) lo persiste como `proposed_result` y mantiene `overall_result = null` hasta la revisión del Jefe de Calidad.
 
 Reglas:
 
